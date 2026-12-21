@@ -10,7 +10,7 @@ local TeleportService = game:GetService("TeleportService")
 
 local CoyameUI = {}
 CoyameUI.__index = CoyameUI
-CoyameUI.Version = "1.2.0"
+CoyameUI.Version = "1.1.0"
 
 CoyameUI.DefaultBackground = "rbxassetid://97616874135751"
 
@@ -25,113 +25,6 @@ local Theme = {
 	Text = Color3.fromRGB(245, 250, 250),
 	SubText = Color3.fromRGB(150, 175, 176),
 }
-
--- Idiomas: cada linha segue a ordem de TEXT_KEYS.
-local TEXT_KEYS = {
-	"settings",
-	"config",
-	"search",
-	"custom",
-	"bgcolor",
-	"btncolor",
-	"txtcolor",
-	"font",
-	"imageid",
-	"imagealpha",
-	"restore",
-	"interface",
-	"menukey",
-	"animspeed",
-	"language",
-	"notifications",
-	"testnotif",
-	"testmsg",
-	"info",
-	"nickname",
-	"version",
-	"copy",
-	"copied",
-	"presscopy",
-	"configs",
-	"cfgname",
-	"create",
-	"save",
-	"saved_list",
-	"load",
-	"autosave",
-	"join_section",
-	"placeid",
-	"jobid_dest",
-	"paste_job",
-	"join",
-	"teleporting",
-	"created",
-	"saved",
-	"loaded",
-	"failed",
-	"invalid_name",
-	"exists",
-	"notfound",
-	"invalid_id",
-	"invalid_place",
-	"invalid_job",
-	"select",
-	"none",
-	"session_only",
-}
-
-local LANGUAGE_NAMES = {
-	"Português",
-	"English",
-	"Español",
-	"Français",
-	"Deutsch",
-	"Italiano",
-	"Русский",
-	"日本語",
-	"中文",
-	"한국어",
-	"العربية",
-	"हिन्दी",
-	"Türkçe",
-	"Polski",
-	"Nederlands",
-	"Bahasa Indonesia",
-	"Tiếng Việt",
-	"ไทย",
-	"Українська",
-	"Svenska",
-}
-
-local STRINGS = {}
-for language, row in {
-	["Português"] = [=[Settings|Config|Buscar...|Personalização|Cor do fundo|Cor dos botões|Cor das letras|Fonte das letras|ID da imagem de fundo|Transparência da imagem|Restaurar aparência|Interface|Tecla do menu|Velocidade das animações|Idioma|Ativar notificações|Testar notificação|As notificações estão funcionando.|Informações|Nickname|Versão da UI|Copiar|Copiado.|Aperte Ctrl+C.|Configs|Nome do config|Criar config|Salvar config|Configs salvos|Carregar config|Salvar automático|Entrar em servidor|Place ID de destino|Job ID de destino|Cole o Job ID|Entrar no servidor|Teleportando...|Config criado.|Config salvo.|Config carregado.|Algo falhou.|Nome inválido: use .txt ou .lua|Esse arquivo já existe.|Config não encontrado.|ID inválido.|Place ID inválido.|Job ID inválido.|Selecionar|Nenhuma|Salvo só nesta sessão.]=],
-	["English"] = [=[Settings|Config|Search...|Customization|Background color|Button color|Text color|Text font|Background image ID|Image transparency|Restore appearance|Interface|Menu key|Animation speed|Language|Enable notifications|Test notification|Notifications are working.|Information|Nickname|UI version|Copy|Copied.|Press Ctrl+C.|Configs|Config name|Create config|Save config|Saved configs|Load config|Auto save|Join a server|Target Place ID|Target Job ID|Paste the Job ID|Join server|Teleporting...|Config created.|Config saved.|Config loaded.|Something failed.|Invalid name: use .txt or .lua|That file already exists.|Config not found.|Invalid ID.|Invalid Place ID.|Invalid Job ID.|Select|None|Saved for this session only.]=],
-	["Español"] = [=[Ajustes|Config|Buscar...|Personalización|Color de fondo|Color de botones|Color del texto|Fuente del texto|ID de imagen de fondo|Transparencia de imagen|Restaurar apariencia|Interfaz|Tecla del menú|Velocidad de animación|Idioma|Activar notificaciones|Probar notificación|Las notificaciones funcionan.|Información|Apodo|Versión de la UI|Copiar|Copiado.|Pulsa Ctrl+C.|Configs|Nombre del config|Crear config|Guardar config|Configs guardados|Cargar config|Guardado automático|Entrar a un servidor|Place ID de destino|Job ID de destino|Pega el Job ID|Entrar al servidor|Teletransportando...|Config creado.|Config guardado.|Config cargado.|Algo falló.|Nombre inválido: usa .txt o .lua|Ese archivo ya existe.|Config no encontrado.|ID inválido.|Place ID inválido.|Job ID inválido.|Seleccionar|Ninguna|Guardado solo en esta sesión.]=],
-	["Français"] = [=[Paramètres|Config|Rechercher...|Personnalisation|Couleur du fond|Couleur des boutons|Couleur du texte|Police du texte|ID de l'image de fond|Transparence de l'image|Restaurer l'apparence|Interface|Touche du menu|Vitesse des animations|Langue|Activer les notifications|Tester la notification|Les notifications fonctionnent.|Informations|Pseudo|Version de l'UI|Copier|Copié.|Appuyez sur Ctrl+C.|Configs|Nom de la config|Créer la config|Enregistrer la config|Configs enregistrées|Charger la config|Sauvegarde auto|Rejoindre un serveur|Place ID cible|Job ID cible|Collez le Job ID|Rejoindre|Téléportation...|Config créée.|Config enregistrée.|Config chargée.|Une erreur est survenue.|Nom invalide : .txt ou .lua|Ce fichier existe déjà.|Config introuvable.|ID invalide.|Place ID invalide.|Job ID invalide.|Choisir|Aucune|Enregistré pour cette session.]=],
-	["Deutsch"] = [=[Einstellungen|Config|Suchen...|Anpassung|Hintergrundfarbe|Button-Farbe|Textfarbe|Schriftart|Hintergrundbild-ID|Bildtransparenz|Aussehen zurücksetzen|Oberfläche|Menütaste|Animationstempo|Sprache|Benachrichtigungen aktivieren|Benachrichtigung testen|Benachrichtigungen funktionieren.|Informationen|Nickname|UI-Version|Kopieren|Kopiert.|Drücke Strg+C.|Configs|Config-Name|Config erstellen|Config speichern|Gespeicherte Configs|Config laden|Automatisch speichern|Server beitreten|Ziel-Place-ID|Ziel-Job-ID|Job ID einfügen|Beitreten|Teleportiere...|Config erstellt.|Config gespeichert.|Config geladen.|Etwas ist schiefgelaufen.|Ungültiger Name: .txt oder .lua|Datei existiert bereits.|Config nicht gefunden.|Ungültige ID.|Ungültige Place ID.|Ungültige Job ID.|Auswählen|Keine|Nur für diese Sitzung gespeichert.]=],
-	["Italiano"] = [=[Impostazioni|Config|Cerca...|Personalizzazione|Colore di sfondo|Colore dei pulsanti|Colore del testo|Font del testo|ID immagine di sfondo|Trasparenza immagine|Ripristina aspetto|Interfaccia|Tasto del menu|Velocità animazioni|Lingua|Attiva notifiche|Prova notifica|Le notifiche funzionano.|Informazioni|Nickname|Versione UI|Copia|Copiato.|Premi Ctrl+C.|Configs|Nome config|Crea config|Salva config|Config salvate|Carica config|Salvataggio automatico|Entra in un server|Place ID di destinazione|Job ID di destinazione|Incolla il Job ID|Entra nel server|Teletrasporto...|Config creata.|Config salvata.|Config caricata.|Qualcosa è andato storto.|Nome non valido: .txt o .lua|Il file esiste già.|Config non trovata.|ID non valido.|Place ID non valido.|Job ID non valido.|Seleziona|Nessuno|Salvato solo per questa sessione.]=],
-	["Русский"] = [=[Настройки|Конфиг|Поиск...|Персонализация|Цвет фона|Цвет кнопок|Цвет текста|Шрифт|ID фонового изображения|Прозрачность изображения|Сбросить внешний вид|Интерфейс|Клавиша меню|Скорость анимаций|Язык|Включить уведомления|Проверить уведомление|Уведомления работают.|Информация|Никнейм|Версия UI|Копировать|Скопировано.|Нажмите Ctrl+C.|Конфиги|Имя конфига|Создать конфиг|Сохранить конфиг|Сохранённые конфиги|Загрузить конфиг|Автосохранение|Вход на сервер|Place ID сервера|Job ID сервера|Вставьте Job ID|Подключиться|Телепортация...|Конфиг создан.|Конфиг сохранён.|Конфиг загружен.|Что-то пошло не так.|Неверное имя: .txt или .lua|Такой файл уже есть.|Конфиг не найден.|Неверный ID.|Неверный Place ID.|Неверный Job ID.|Выбрать|Нет|Сохранено только на эту сессию.]=],
-	["日本語"] = [=[設定|コンフィグ|検索...|カスタマイズ|背景色|ボタンの色|文字の色|フォント|背景画像ID|画像の透明度|外観を元に戻す|インターフェース|メニューキー|アニメーション速度|言語|通知を有効にする|通知をテスト|通知は正常に動作しています。|情報|ニックネーム|UIバージョン|コピー|コピーしました。|Ctrl+Cを押してください。|コンフィグ一覧|コンフィグ名|コンフィグを作成|コンフィグを保存|保存済みコンフィグ|コンフィグを読み込む|自動保存|サーバーに参加|参加先のPlace ID|参加先のJob ID|Job IDを貼り付け|参加する|テレポート中...|作成しました。|保存しました。|読み込みました。|失敗しました。|無効な名前です。.txtか.luaのみ|そのファイルは既にあります。|コンフィグが見つかりません。|無効なIDです。|無効なPlace IDです。|無効なJob IDです。|選択|なし|このセッションのみ保存しました。]=],
-	["中文"] = [=[设置|配置|搜索...|个性化|背景颜色|按钮颜色|文字颜色|字体|背景图片ID|图片透明度|恢复外观|界面|菜单按键|动画速度|语言|启用通知|测试通知|通知功能正常。|信息|昵称|界面版本|复制|已复制。|请按 Ctrl+C。|配置文件|配置名称|新建配置|保存配置|已保存的配置|加载配置|自动保存|加入服务器|目标 Place ID|目标 Job ID|粘贴 Job ID|加入|传送中...|配置已创建。|配置已保存。|配置已加载。|操作失败。|名称无效：仅限 .txt 或 .lua|该文件已存在。|未找到配置。|ID 无效。|Place ID 无效。|Job ID 无效。|请选择|无|仅在本次会话中保存。]=],
-	["한국어"] = [=[설정|구성|검색...|사용자 지정|배경 색상|버튼 색상|글자 색상|글꼴|배경 이미지 ID|이미지 투명도|모양 초기화|인터페이스|메뉴 키|애니메이션 속도|언어|알림 켜기|알림 테스트|알림이 작동합니다.|정보|닉네임|UI 버전|복사|복사했습니다.|Ctrl+C를 누르세요.|구성 파일|구성 이름|구성 만들기|구성 저장|저장된 구성|구성 불러오기|자동 저장|서버 참가|대상 Place ID|대상 Job ID|Job ID 붙여넣기|참가하기|이동 중...|구성을 만들었습니다.|구성을 저장했습니다.|구성을 불러왔습니다.|실패했습니다.|잘못된 이름: .txt 또는 .lua|이미 있는 파일입니다.|구성을 찾을 수 없습니다.|잘못된 ID입니다.|잘못된 Place ID입니다.|잘못된 Job ID입니다.|선택|없음|이번 세션에만 저장했습니다.]=],
-	["العربية"] = [=[الإعدادات|التهيئة|بحث...|التخصيص|لون الخلفية|لون الأزرار|لون النص|خط النص|معرف صورة الخلفية|شفافية الصورة|استعادة المظهر|الواجهة|زر القائمة|سرعة الحركة|اللغة|تفعيل الإشعارات|اختبار الإشعار|الإشعارات تعمل.|المعلومات|الاسم المستعار|إصدار الواجهة|نسخ|تم النسخ.|اضغط Ctrl+C.|ملفات التهيئة|اسم الملف|إنشاء ملف|حفظ الملف|الملفات المحفوظة|تحميل الملف|الحفظ التلقائي|الانضمام إلى خادم|معرف المكان المطلوب|معرف الخادم المطلوب|الصق Job ID|انضمام|جارٍ الانتقال...|تم إنشاء الملف.|تم حفظ الملف.|تم تحميل الملف.|حدث خطأ.|اسم غير صالح: .txt أو .lua|الملف موجود بالفعل.|الملف غير موجود.|معرف غير صالح.|Place ID غير صالح.|Job ID غير صالح.|اختر|لا شيء|محفوظ لهذه الجلسة فقط.]=],
-	["हिन्दी"] = [=[सेटिंग्स|कॉन्फ़िग|खोजें...|अनुकूलन|पृष्ठभूमि रंग|बटन का रंग|अक्षरों का रंग|फ़ॉन्ट|पृष्ठभूमि चित्र ID|चित्र पारदर्शिता|रूप पहले जैसा करें|इंटरफ़ेस|मेनू कुंजी|एनिमेशन गति|भाषा|सूचनाएँ चालू करें|सूचना जाँचें|सूचनाएँ काम कर रही हैं।|जानकारी|उपनाम|UI संस्करण|कॉपी|कॉपी हो गया।|Ctrl+C दबाएँ।|कॉन्फ़िग फ़ाइलें|कॉन्फ़िग नाम|कॉन्फ़िग बनाएँ|कॉन्फ़िग सहेजें|सहेजे गए कॉन्फ़िग|कॉन्फ़िग लोड करें|स्वतः सहेजें|सर्वर से जुड़ें|लक्ष्य Place ID|लक्ष्य Job ID|Job ID चिपकाएँ|जुड़ें|भेजा जा रहा है...|कॉन्फ़िग बन गया।|कॉन्फ़िग सहेजा गया।|कॉन्फ़िग लोड हुआ।|कुछ गलत हुआ।|अमान्य नाम: .txt या .lua|फ़ाइल पहले से मौजूद है।|कॉन्फ़िग नहीं मिला।|अमान्य ID।|अमान्य Place ID।|अमान्य Job ID।|चुनें|कोई नहीं|केवल इस सत्र के लिए सहेजा गया।]=],
-	["Türkçe"] = [=[Ayarlar|Yapılandırma|Ara...|Kişiselleştirme|Arka plan rengi|Düğme rengi|Yazı rengi|Yazı tipi|Arka plan resmi ID|Resim saydamlığı|Görünümü sıfırla|Arayüz|Menü tuşu|Animasyon hızı|Dil|Bildirimleri aç|Bildirimi dene|Bildirimler çalışıyor.|Bilgiler|Takma ad|Arayüz sürümü|Kopyala|Kopyalandı.|Ctrl+C tuşlarına bas.|Yapılandırmalar|Yapılandırma adı|Yapılandırma oluştur|Yapılandırmayı kaydet|Kayıtlı yapılandırmalar|Yapılandırmayı yükle|Otomatik kayıt|Sunucuya katıl|Hedef Place ID|Hedef Job ID|Job ID yapıştır|Katıl|Işınlanılıyor...|Yapılandırma oluşturuldu.|Yapılandırma kaydedildi.|Yapılandırma yüklendi.|Bir şeyler ters gitti.|Geçersiz ad: .txt veya .lua|Bu dosya zaten var.|Yapılandırma bulunamadı.|Geçersiz ID.|Geçersiz Place ID.|Geçersiz Job ID.|Seç|Yok|Yalnızca bu oturum için kaydedildi.]=],
-	["Polski"] = [=[Ustawienia|Konfiguracja|Szukaj...|Personalizacja|Kolor tła|Kolor przycisków|Kolor tekstu|Czcionka|ID obrazu tła|Przezroczystość obrazu|Przywróć wygląd|Interfejs|Klawisz menu|Szybkość animacji|Język|Włącz powiadomienia|Testuj powiadomienie|Powiadomienia działają.|Informacje|Pseudonim|Wersja UI|Kopiuj|Skopiowano.|Naciśnij Ctrl+C.|Konfiguracje|Nazwa konfiguracji|Utwórz konfigurację|Zapisz konfigurację|Zapisane konfiguracje|Wczytaj konfigurację|Autozapis|Dołącz do serwera|Docelowe Place ID|Docelowe Job ID|Wklej Job ID|Dołącz|Teleportacja...|Utworzono konfigurację.|Zapisano konfigurację.|Wczytano konfigurację.|Coś poszło nie tak.|Zła nazwa: .txt lub .lua|Ten plik już istnieje.|Nie znaleziono konfiguracji.|Nieprawidłowe ID.|Nieprawidłowe Place ID.|Nieprawidłowe Job ID.|Wybierz|Brak|Zapisano tylko na tę sesję.]=],
-	["Nederlands"] = [=[Instellingen|Config|Zoeken...|Aanpassen|Achtergrondkleur|Knopkleur|Tekstkleur|Lettertype|ID van achtergrondafbeelding|Transparantie afbeelding|Uiterlijk herstellen|Interface|Menutoets|Animatiesnelheid|Taal|Meldingen inschakelen|Melding testen|Meldingen werken.|Informatie|Bijnaam|UI-versie|Kopiëren|Gekopieerd.|Druk op Ctrl+C.|Configs|Confignaam|Config maken|Config opslaan|Opgeslagen configs|Config laden|Automatisch opslaan|Server joinen|Doel-Place ID|Doel-Job ID|Plak de Job ID|Joinen|Teleporteren...|Config gemaakt.|Config opgeslagen.|Config geladen.|Er ging iets mis.|Ongeldige naam: .txt of .lua|Dat bestand bestaat al.|Config niet gevonden.|Ongeldige ID.|Ongeldige Place ID.|Ongeldige Job ID.|Kiezen|Geen|Alleen voor deze sessie opgeslagen.]=],
-	["Bahasa Indonesia"] = [=[Pengaturan|Konfigurasi|Cari...|Kustomisasi|Warna latar|Warna tombol|Warna teks|Jenis huruf|ID gambar latar|Transparansi gambar|Pulihkan tampilan|Antarmuka|Tombol menu|Kecepatan animasi|Bahasa|Aktifkan notifikasi|Uji notifikasi|Notifikasi berfungsi.|Informasi|Nama panggilan|Versi UI|Salin|Tersalin.|Tekan Ctrl+C.|Daftar konfigurasi|Nama konfigurasi|Buat konfigurasi|Simpan konfigurasi|Konfigurasi tersimpan|Muat konfigurasi|Simpan otomatis|Gabung ke server|Place ID tujuan|Job ID tujuan|Tempel Job ID|Gabung|Memindahkan...|Konfigurasi dibuat.|Konfigurasi disimpan.|Konfigurasi dimuat.|Terjadi kesalahan.|Nama tidak valid: .txt atau .lua|File itu sudah ada.|Konfigurasi tidak ditemukan.|ID tidak valid.|Place ID tidak valid.|Job ID tidak valid.|Pilih|Tidak ada|Hanya disimpan untuk sesi ini.]=],
-	["Tiếng Việt"] = [=[Cài đặt|Cấu hình|Tìm kiếm...|Tùy chỉnh|Màu nền|Màu nút|Màu chữ|Phông chữ|ID ảnh nền|Độ trong suốt của ảnh|Khôi phục giao diện|Giao diện|Phím menu|Tốc độ hoạt ảnh|Ngôn ngữ|Bật thông báo|Thử thông báo|Thông báo đang hoạt động.|Thông tin|Biệt danh|Phiên bản UI|Sao chép|Đã sao chép.|Nhấn Ctrl+C.|Các cấu hình|Tên cấu hình|Tạo cấu hình|Lưu cấu hình|Cấu hình đã lưu|Tải cấu hình|Tự động lưu|Vào máy chủ|Place ID đích|Job ID đích|Dán Job ID|Tham gia|Đang dịch chuyển...|Đã tạo cấu hình.|Đã lưu cấu hình.|Đã tải cấu hình.|Đã xảy ra lỗi.|Tên không hợp lệ: .txt hoặc .lua|Tệp này đã tồn tại.|Không tìm thấy cấu hình.|ID không hợp lệ.|Place ID không hợp lệ.|Job ID không hợp lệ.|Chọn|Không có|Chỉ lưu trong phiên này.]=],
-	["ไทย"] = [=[การตั้งค่า|คอนฟิก|ค้นหา...|ปรับแต่ง|สีพื้นหลัง|สีปุ่ม|สีตัวอักษร|แบบอักษร|ID รูปพื้นหลัง|ความโปร่งใสของรูป|คืนค่ารูปลักษณ์|อินเทอร์เฟซ|ปุ่มเมนู|ความเร็วแอนิเมชัน|ภาษา|เปิดการแจ้งเตือน|ทดสอบการแจ้งเตือน|การแจ้งเตือนทำงานแล้ว|ข้อมูล|ชื่อเล่น|เวอร์ชัน UI|คัดลอก|คัดลอกแล้ว|กด Ctrl+C|คอนฟิกทั้งหมด|ชื่อคอนฟิก|สร้างคอนฟิก|บันทึกคอนฟิก|คอนฟิกที่บันทึก|โหลดคอนฟิก|บันทึกอัตโนมัติ|เข้าเซิร์ฟเวอร์|Place ID ปลายทาง|Job ID ปลายทาง|วาง Job ID|เข้าร่วม|กำลังย้าย...|สร้างคอนฟิกแล้ว|บันทึกคอนฟิกแล้ว|โหลดคอนฟิกแล้ว|เกิดข้อผิดพลาด|ชื่อไม่ถูกต้อง: .txt หรือ .lua|มีไฟล์นี้อยู่แล้ว|ไม่พบคอนฟิก|ID ไม่ถูกต้อง|Place ID ไม่ถูกต้อง|Job ID ไม่ถูกต้อง|เลือก|ไม่มี|บันทึกเฉพาะรอบนี้]=],
-	["Українська"] = [=[Налаштування|Конфіг|Пошук...|Персоналізація|Колір фону|Колір кнопок|Колір тексту|Шрифт|ID фонового зображення|Прозорість зображення|Скинути вигляд|Інтерфейс|Клавіша меню|Швидкість анімацій|Мова|Увімкнути сповіщення|Перевірити сповіщення|Сповіщення працюють.|Інформація|Нікнейм|Версія UI|Копіювати|Скопійовано.|Натисніть Ctrl+C.|Конфіги|Назва конфігу|Створити конфіг|Зберегти конфіг|Збережені конфіги|Завантажити конфіг|Автозбереження|Вхід на сервер|Place ID сервера|Job ID сервера|Вставте Job ID|Приєднатися|Телепортація...|Конфіг створено.|Конфіг збережено.|Конфіг завантажено.|Щось пішло не так.|Хибна назва: .txt або .lua|Такий файл уже є.|Конфіг не знайдено.|Хибний ID.|Хибний Place ID.|Хибний Job ID.|Вибрати|Немає|Збережено лише на цю сесію.]=],
-	["Svenska"] = [=[Inställningar|Config|Sök...|Anpassning|Bakgrundsfärg|Knappfärg|Textfärg|Typsnitt|ID för bakgrundsbild|Bildens genomskinlighet|Återställ utseende|Gränssnitt|Menytangent|Animationshastighet|Språk|Aktivera aviseringar|Testa avisering|Aviseringarna fungerar.|Information|Smeknamn|UI-version|Kopiera|Kopierat.|Tryck Ctrl+C.|Configs|Confignamn|Skapa config|Spara config|Sparade configs|Ladda config|Spara automatiskt|Gå med i server|Mål-Place ID|Mål-Job ID|Klistra in Job ID|Gå med|Teleporterar...|Config skapad.|Config sparad.|Config laddad.|Något gick fel.|Ogiltigt namn: .txt eller .lua|Filen finns redan.|Config hittades inte.|Ogiltigt ID.|Ogiltigt Place ID.|Ogiltigt Job ID.|Välj|Ingen|Sparat bara för den här sessionen.]=],
-} do
-	local values = string.split(row, "|")
-	STRINGS[language] = {}
-	for index, key in TEXT_KEYS do
-		STRINGS[language][key] = values[index]
-	end
-end
 
 local DEFAULT_THEME = table.clone(Theme)
 
@@ -333,9 +226,6 @@ function CoyameUI:CreateWindow(options)
 		_visible = true,
 		_destroyed = false,
 		_memory = {},
-		_bindings = {},
-		_notifications = true,
-		Language = STRINGS[options.Language] and options.Language or "Português",
 		_profile = "padrao.txt",
 		_autoSave = false,
 		_saveToken = 0,
@@ -468,6 +358,7 @@ function CoyameUI:CreateWindow(options)
 		TextSize = 15,
 		TextColor3 = "@Text",
 		PlaceholderColor3 = Color3.fromRGB(8, 14, 14),
+		PlaceholderText = "Search. . .",
 		Text = "",
 		ClearTextOnFocus = false,
 		ClipsDescendants = true,
@@ -476,10 +367,6 @@ function CoyameUI:CreateWindow(options)
 	window:_connect(window.Search:GetPropertyChangedSignal("Text"), function()
 		window._query = string.lower(window.Search.Text)
 		window:_applySearch()
-	end)
-
-	window:_bind(function()
-		window.Search.PlaceholderText = window:_t("search")
 	end)
 
 	window.Content = create("Frame", {
@@ -500,7 +387,6 @@ function CoyameUI:CreateWindow(options)
 		BackgroundColor3 = "@Base",
 		BorderSizePixel = 0,
 		Visible = false,
-		ZIndex = 10,
 		Parent = window.Gui,
 	}, { corner(8), create("UIStroke", { Color = "@Accent", Thickness = 1 }) })
 	window.ToastTitle = label({
@@ -593,36 +479,6 @@ function CoyameUI:CreateWindow(options)
 	window:CreateConfigTab()
 
 	return window
-end
-
-function CoyameUI:_t(key)
-	return STRINGS[self.Language][key]
-end
-
--- Guarda como redesenhar um texto quando o idioma muda.
-function CoyameUI:_bind(update)
-	table.insert(self._bindings, update)
-	update()
-end
-
-function CoyameUI:SetLanguage(language)
-	if not STRINGS[language] then
-		return false
-	end
-	self.Language = language
-	for _, update in self._bindings do
-		update()
-	end
-	self:_applySearch()
-	return true
-end
-
-function CoyameUI:SetNotifications(enabled)
-	self._notifications = enabled == true
-	if not self._notifications then
-		self._notifyToken += 1
-		self.Toast.Visible = false
-	end
 end
 
 function CoyameUI:_connect(signal, callback)
@@ -736,7 +592,7 @@ function CoyameUI:Destroy()
 end
 
 function CoyameUI:Notify(options)
-	if self._destroyed or not self._notifications then
+	if self._destroyed then
 		return
 	end
 	self._notifyToken += 1
@@ -909,22 +765,12 @@ function Tab:_element(kind, options, height)
 end
 
 local function title(element, rightSpace)
-	element.TitleLabel = label({
+	return label({
 		Position = UDim2.fromOffset(12, 0),
 		Size = UDim2.new(1, -(rightSpace + 20), 0, 36),
 		Text = element.Name,
 		Parent = element.Frame,
 	})
-	return element.TitleLabel
-end
-
-local function localize(element, key)
-	local window = element.Window
-	window:_bind(function()
-		element.Name = window:_t(key)
-		element.TitleLabel.Text = element.Name
-	end)
-	return element
 end
 
 local function fire(element, silent)
@@ -940,7 +786,7 @@ function Tab:AddSection(name)
 	local element = self:_element("Section", { Name = name }, 24)
 	element.IsSection = true
 	element.Frame.BackgroundTransparency = 1
-	element.TitleLabel = label({
+	label({
 		Position = UDim2.fromOffset(4, 0),
 		Size = UDim2.new(1, -8, 1, 0),
 		Text = name,
@@ -1127,7 +973,6 @@ function Tab:AddInput(options)
 		ClipsDescendants = true,
 		Parent = element.Frame,
 	}, { corner(6) })
-	element.Box = box
 
 	function element:Set(value, silent)
 		self.Value = tostring(value)
@@ -1181,7 +1026,7 @@ function Tab:AddDropdown(options)
 		else
 			text = element.Value or ""
 		end
-		head.Text = (text == "" and window:_t("select") or text) .. (open and "  ▲" or "  ▼")
+		head.Text = (text == "" and "Selecionar" or text) .. (open and "  ▲" or "  ▼")
 		for value, row in rows do
 			window:_tween(row, 0.2, { BackgroundColor3 = selected(value) and "@AccentHover" or Theme.Field })
 		end
@@ -1258,7 +1103,6 @@ function Tab:AddDropdown(options)
 		setOpen(not open)
 	end)
 	element.Value = multi and {} or nil
-	window:_bind(refresh)
 	element:SetOptions(options.Options or {})
 	element:Set(options.Default, true)
 	window:_applySearch()
@@ -1287,25 +1131,23 @@ function Tab:AddCopyField(options)
 	local copy = button({
 		Position = UDim2.new(1, -78, 0, 5),
 		Size = UDim2.fromOffset(68, 26),
+		Text = "Copiar",
 		TextSize = 13,
 		Parent = element.Frame,
 	}, 6)
 
-	window:_bind(function()
-		copy.Text = window:_t("copy")
-	end)
 	function element:Set(value)
 		self.Value = tostring(value)
 		box.Text = self.Value
 	end
 	window:_connect(copy.Activated, function()
 		if type(setclipboard) == "function" and pcall(setclipboard, element.Value) then
-			window:Notify({ Title = element.Name, Content = window:_t("copied") })
+			window:Notify({ Title = element.Name, Content = "Copiado." })
 		else
 			box:CaptureFocus()
 			box.SelectionStart = 1
 			box.CursorPosition = #box.Text + 1
-			window:Notify({ Title = element.Name, Content = window:_t("presscopy") })
+			window:Notify({ Title = element.Name, Content = "Texto selecionado: aperte Ctrl+C." })
 		end
 	end)
 	element:Set(options.Value or "")
@@ -1329,7 +1171,7 @@ function Tab:AddKeybind(options)
 
 	function element:Set(value, silent)
 		self.Value = value
-		key.Text = value and value.Name or window:_t("none")
+		key.Text = value and value.Name or "Nenhuma"
 		fire(self, silent)
 	end
 	window:_connect(key.Activated, function()
@@ -1345,9 +1187,6 @@ function Tab:AddKeybind(options)
 		end
 	end)
 	element:Set(options.Default, true)
-	window:_bind(function()
-		element:Set(element.Value, true)
-	end)
 	window:_applySearch()
 	return element
 end
@@ -1478,7 +1317,7 @@ end
 function CoyameUI:ImportConfig(json)
 	local ok, data = pcall(HttpService.JSONDecode, HttpService, json)
 	if not ok or type(data) ~= "table" then
-		return false, self:_t("failed")
+		return false, "JSON inválido"
 	end
 	for flag, value in data do
 		local element = self.Flags[flag]
@@ -1569,7 +1408,7 @@ end
 function CoyameUI:SaveConfig(name)
 	local file = normalizeName(name)
 	if not file then
-		return false, self:_t("invalid_name")
+		return false, "Nome inválido: use só .txt ou .lua"
 	end
 	local ok, message = self:_write(file, self:ExportConfig())
 	if ok then
@@ -1581,10 +1420,10 @@ end
 function CoyameUI:CreateConfig(name)
 	local file = normalizeName(name)
 	if not file then
-		return false, self:_t("invalid_name")
+		return false, "Nome inválido: use só .txt ou .lua"
 	end
 	if self:_read(file) ~= nil then
-		return false, self:_t("exists")
+		return false, "Esse arquivo já existe"
 	end
 	return self:SaveConfig(file)
 end
@@ -1594,7 +1433,7 @@ function CoyameUI:LoadConfig(name)
 	local file = normalizeName(name)
 	local content = file and self:_read(file)
 	if type(content) ~= "string" then
-		return false, self:_t("notfound")
+		return false, "Config não encontrada"
 	end
 	self._loading = true
 	local ran, ok, message = pcall(self.ImportConfig, self, content)
@@ -1622,7 +1461,7 @@ function CoyameUI:_markDirty()
 		if token == self._saveToken and self._autoSave and not self._destroyed then
 			local ok, message = self:SaveConfig(self._profile)
 			if not ok then
-				self:Notify({ Title = self:_t("autosave"), Content = message or self:_t("failed") })
+				self:Notify({ Title = "Auto Save", Content = message or "Falhou ao salvar" })
 			end
 		end
 	end)
@@ -1710,40 +1549,34 @@ function CoyameUI:CreateSettingsTab()
 	end
 	local tab = self:CreateTab("Settings")
 	self._settingsTab = tab
-	self:_bind(function()
-		tab.Button.Text = self:_t("settings")
-	end)
 
-	localize(tab:AddSection(""), "custom")
+	tab:AddSection("Personalização")
 	local background = tab:AddColorPicker({
-		Name = "",
+		Name = "Cor do fundo",
 		Flag = "coyame_color_background",
 		Default = DEFAULT_THEME.Base,
 		Callback = function(color)
 			self:SetThemeColor("Background", color)
 		end,
 	})
-	localize(background, "bgcolor")
 	local buttons = tab:AddColorPicker({
-		Name = "",
+		Name = "Cor dos botões",
 		Flag = "coyame_color_button",
 		Default = DEFAULT_THEME.Accent,
 		Callback = function(color)
 			self:SetThemeColor("Button", color)
 		end,
 	})
-	localize(buttons, "btncolor")
 	local text = tab:AddColorPicker({
-		Name = "",
+		Name = "Cor das letras",
 		Flag = "coyame_color_text",
 		Default = DEFAULT_THEME.Text,
 		Callback = function(color)
 			self:SetThemeColor("Text", color)
 		end,
 	})
-	localize(text, "txtcolor")
 	local font = tab:AddDropdown({
-		Name = "",
+		Name = "Fonte das letras",
 		Flag = "coyame_font",
 		Options = FONT_NAMES,
 		Default = "Josefin Sans",
@@ -1751,21 +1584,19 @@ function CoyameUI:CreateSettingsTab()
 			self:SetFont(name)
 		end,
 	})
-	localize(font, "font")
 	local image
 	image = tab:AddInput({
-		Name = "",
+		Name = "ID da imagem de fundo",
 		Flag = "coyame_image",
 		Default = string.match(self.Background.Image, "%d+") or "",
 		Callback = function(value)
 			if not self:SetBackground(value) then
-				self:Notify({ Title = self:_t("imageid"), Content = self:_t("invalid_id") })
+				self:Notify({ Title = "Fundo", Content = "Digite só o número do ID." })
 			end
 		end,
 	})
-	localize(image, "imageid")
 	local transparency = tab:AddSlider({
-		Name = "",
+		Name = "Transparência da imagem",
 		Flag = "coyame_background",
 		Min = 0,
 		Max = 100,
@@ -1775,10 +1606,9 @@ function CoyameUI:CreateSettingsTab()
 			self.Background.ImageTransparency = value / 100
 		end,
 	})
-	localize(transparency, "imagealpha")
 	local defaultImage = image:Get()
-	localize(tab:AddButton({
-		Name = "",
+	tab:AddButton({
+		Name = "Restaurar aparência",
 		Callback = function()
 			background:Set(DEFAULT_THEME.Base)
 			buttons:Set(DEFAULT_THEME.Accent)
@@ -1787,38 +1617,12 @@ function CoyameUI:CreateSettingsTab()
 			image:Set(defaultImage)
 			transparency:Set(0)
 		end,
-	}), "restore")
-
-	localize(tab:AddSection(""), "interface")
-	local language = tab:AddDropdown({
-		Name = "",
-		Flag = "coyame_language",
-		Options = LANGUAGE_NAMES,
-		Default = self.Language,
-		Callback = function(value)
-			if value then
-				self:SetLanguage(value)
-			end
-		end,
 	})
-	localize(language, "language")
-	localize(tab:AddToggle({
-		Name = "",
-		Flag = "coyame_notifications",
-		Default = true,
-		Callback = function(enabled)
-			self:SetNotifications(enabled)
-		end,
-	}), "notifications")
-	localize(tab:AddButton({
-		Name = "",
-		Callback = function()
-			self:Notify({ Title = "CoyameUI", Content = self:_t("testmsg") })
-		end,
-	}), "testnotif")
+
+	tab:AddSection("Interface")
 	local menuKey
 	menuKey = tab:AddKeybind({
-		Name = "",
+		Name = "Mostrar/esconder menu",
 		Flag = "coyame_menu_key",
 		Default = self.ToggleKey,
 		Changed = function(code)
@@ -1829,9 +1633,8 @@ function CoyameUI:CreateSettingsTab()
 			end
 		end,
 	})
-	localize(menuKey, "menukey")
-	localize(tab:AddSlider({
-		Name = "",
+	tab:AddSlider({
+		Name = "Velocidade das animações",
 		Flag = "coyame_speed",
 		Min = 0.5,
 		Max = 2,
@@ -1841,7 +1644,7 @@ function CoyameUI:CreateSettingsTab()
 		Callback = function(value)
 			self.AnimationSpeed = value
 		end,
-	}), "animspeed")
+	})
 	return tab
 end
 
@@ -1851,25 +1654,18 @@ function CoyameUI:CreateConfigTab()
 	end
 	local tab = self:CreateTab("Config")
 	self._configTab = tab
-	self:_bind(function()
-		tab.Button.Text = self:_t("config")
-	end)
 	local player = Players.LocalPlayer
 
 	local function report(title, ok, message, success)
-		self:Notify({ Title = title, Content = ok and success or (message or self:_t("failed")) })
+		self:Notify({ Title = title, Content = ok and success or (message or "Falhou") })
 	end
 
-	localize(tab:AddSection(""), "info")
-	tab:AddCopyField({ Name = "Job ID", Value = game.JobId ~= "" and game.JobId or "-" })
+	tab:AddSection("Informações")
+	tab:AddCopyField({ Name = "Job ID", Value = game.JobId ~= "" and game.JobId or "(vazio no Studio)" })
 	tab:AddCopyField({ Name = "Place ID", Value = game.PlaceId })
 	tab:AddCopyField({ Name = "Game ID", Value = game.GameId })
-	local nickname = tab:AddLabel("")
-	local version = tab:AddLabel("")
-	self:_bind(function()
-		nickname:Set(self:_t("nickname") .. ": " .. player.DisplayName .. " (@" .. player.Name .. ")")
-		version:Set(self:_t("version") .. ": " .. CoyameUI.Version)
-	end)
+	tab:AddLabel("Nickname: " .. player.DisplayName .. " (@" .. player.Name .. ")")
+	tab:AddLabel("Versão da UI: " .. CoyameUI.Version)
 	local fps = tab:AddLabel("FPS: ...")
 	local frames, elapsed = 0, 0
 	self:_connect(RunService.RenderStepped, function(delta)
@@ -1881,31 +1677,31 @@ function CoyameUI:CreateConfigTab()
 		end
 	end)
 
-	localize(tab:AddSection(""), "configs")
-	local name = localize(tab:AddInput({ Name = "", Default = "my_config.txt" }), "cfgname")
+	tab:AddSection("Configs")
+	local name = tab:AddInput({ Name = "Nome do config", Default = "my_config.txt" })
 	self._nameInput = name
 	local list
 	local function refresh()
 		list:SetOptions(self:ListConfigs())
 	end
-	localize(tab:AddButton({
-		Name = "",
+	tab:AddButton({
+		Name = "Criar config",
 		Callback = function()
 			local ok, message = self:CreateConfig(name:Get())
 			refresh()
-			report(self:_t("config"), ok, message, self:_t("created"))
+			report("Config", ok, message, "Criado: " .. self._profile)
 		end,
-	}), "create")
-	localize(tab:AddButton({
-		Name = "",
+	})
+	tab:AddButton({
+		Name = "Salvar config",
 		Callback = function()
 			local ok, message = self:SaveConfig(name:Get())
 			refresh()
-			report(self:_t("config"), ok, message, self:_t(self._storage and "saved" or "session_only"))
+			report("Config", ok, message, self._storage and "Salvo: " .. self._profile or "Salvo só nesta sessão.")
 		end,
-	}), "save")
+	})
 	list = tab:AddDropdown({
-		Name = "",
+		Name = "Configs salvos",
 		Options = self:ListConfigs(),
 		Callback = function(selected)
 			if selected then
@@ -1913,23 +1709,22 @@ function CoyameUI:CreateConfigTab()
 			end
 		end,
 	})
-	localize(list, "saved_list")
-	localize(tab:AddButton({
-		Name = "",
+	tab:AddButton({
+		Name = "Carregar config",
 		Callback = function()
 			local ok, message = self:LoadConfig(name:Get())
-			report(self:_t("config"), ok, message, self:_t("loaded"))
+			report("Config", ok, message, "Carregado: " .. self._profile)
 		end,
-	}), "load")
+	})
 	self._autoSaveToggle = tab:AddToggle({
-		Name = "",
+		Name = "Auto Save",
 		Default = false,
 		Callback = function(enabled)
 			if enabled then
 				local ok, message = self:SaveConfig(name:Get())
 				if not ok then
 					self._autoSaveToggle:Set(false, true)
-					report(self:_t("autosave"), false, message)
+					report("Auto Save", false, message)
 					return
 				end
 				refresh()
@@ -1939,36 +1734,31 @@ function CoyameUI:CreateConfigTab()
 		end,
 	})
 
-	localize(self._autoSaveToggle, "autosave")
-
-	localize(tab:AddSection(""), "join_section")
-	local place = localize(tab:AddInput({ Name = "", Default = tostring(game.PlaceId) }), "placeid")
-	local job = localize(tab:AddInput({ Name = "" }), "jobid_dest")
-	self:_bind(function()
-		job.Box.PlaceholderText = self:_t("paste_job")
-	end)
+	tab:AddSection("Entrar em servidor")
+	local place = tab:AddInput({ Name = "Place ID de destino", Default = tostring(game.PlaceId) })
+	local job = tab:AddInput({ Name = "Job ID de destino", Placeholder = "Cole o Job ID" })
 	self:_connect(TeleportService.TeleportInitFailed, function(who, _, message)
 		if who == player then
-			self:Notify({ Title = self:_t("join"), Content = message })
+			self:Notify({ Title = "Teleporte", Content = message })
 		end
 	end)
-	localize(tab:AddButton({
-		Name = "",
+	tab:AddButton({
+		Name = "Entrar pelo Job ID",
 		Callback = function()
 			local placeId = tonumber(place:Get())
 			local jobId = string.match(job:Get(), "^%s*([%x%-]+)%s*$")
 			if not placeId or placeId <= 0 or placeId % 1 ~= 0 then
-				report(self:_t("join"), false, self:_t("invalid_place"))
+				report("Teleporte", false, "Place ID inválido")
 			elseif not jobId or #jobId ~= 36 then
-				report(self:_t("join"), false, self:_t("invalid_job"))
+				report("Teleporte", false, "Job ID inválido")
 			else
 				local ok, message = pcall(
 					TeleportService.TeleportToPlaceInstance, TeleportService, placeId, jobId, player
 				)
-				report(self:_t("join"), ok, tostring(message), self:_t("teleporting"))
+				report("Teleporte", ok, tostring(message), "Teleportando...")
 			end
 		end,
-	}), "join")
+	})
 	return tab
 end
 
